@@ -7,7 +7,7 @@ import rs.raf.demo.entities.Event;
 import rs.raf.demo.entities.Tag;
 import rs.raf.demo.entities.User;
 import rs.raf.demo.entities.dto.EventRequestDTO;
-import rs.raf.demo.entities.dto.PagedResponse;
+import rs.raf.demo.entities.dto.PaginationResponse;
 import rs.raf.demo.services.EventService;
 import rs.raf.demo.services.UserService;
 
@@ -139,7 +139,7 @@ public class EventResource {
         int totalPages = (int) Math.ceil((double) total / limit);
 
         List<Event> events = eventService.findByTag(tagId, page);
-        return Response.ok(new PagedResponse<>(events, totalPages)).build();
+        return Response.ok(new PaginationResponse<>(events, totalPages)).build();
     }
 
     @GET
@@ -170,7 +170,7 @@ public class EventResource {
         int totalPages = (int) Math.ceil((double) total / limit);
 
         List<Event> events = eventService.findByCategory(categoryId, page, limit);
-        return Response.ok(new PagedResponse<>(events, totalPages)).build();
+        return Response.ok(new PaginationResponse<>(events, totalPages)).build();
     }
 
     @GET
@@ -179,14 +179,14 @@ public class EventResource {
                                  @QueryParam("page") @DefaultValue("1") int page,
                                  @QueryParam("limit") @DefaultValue("10") int limit) {
         if (query == null || query.trim().isEmpty()) {
-            return Response.ok(new PagedResponse<>(Collections.emptyList(), 0)).build();
+            return Response.ok(new PaginationResponse<>(Collections.emptyList(), 0)).build();
         }
 
         int total = eventService.countSearchResults(query);
         int totalPages = (int) Math.ceil((double) total / limit);
 
         List<Event> events = eventService.search(query, page, limit);
-        return Response.ok(new PagedResponse<>(events, totalPages)).build();
+        return Response.ok(new PaginationResponse<>(events, totalPages)).build();
     }
 
 

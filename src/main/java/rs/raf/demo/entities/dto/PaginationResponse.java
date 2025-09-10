@@ -2,11 +2,11 @@ package rs.raf.demo.entities.dto;
 
 import java.util.List;
 
-public class PagedResponse<T> {
+public class PaginationResponse<T> {
     private List<T> items;
     private int totalPages;
 
-    public PagedResponse(List<T> items, int totalPages) {
+    public PaginationResponse(List<T> items, int totalPages) {
         this.items = items;
         this.totalPages = totalPages;
     }
