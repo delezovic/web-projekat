@@ -2,6 +2,8 @@ package rs.raf.demo.entities;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class Subject {
@@ -16,17 +18,24 @@ public class Subject {
     @NotEmpty(message = "Content field is required")
     private String content;
 
+    @NotNull(message = "Author field is required")
+    @NotEmpty(message = "Author field is required")
+    private String author;
+
+    private List<Comment> comments = new ArrayList<>();
+
     public Subject() {
     }
 
-    public Subject(String title, String content) {
+    public Subject(String title, String content, String author) {
         this();
         this.title = title;
         this.content = content;
+        this.author = author;
     }
 
-    public Subject(Integer id, String title, String content) {
-        this(title, content);
+    public Subject(Integer id, String title, String content, String author) {
+        this(title, content, author);
         this.id = id;
     }
 
@@ -52,5 +61,25 @@ public class Subject {
 
     public void setContent(String content) {
         this.content = content;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public List<Comment> getComments() {
+        return comments;
+    }
+
+    public void setComments(List<Comment> comments) {
+        this.comments = comments;
+    }
+
+    public void addComment(Comment comment) {
+        this.comments.add(comment);
     }
 }

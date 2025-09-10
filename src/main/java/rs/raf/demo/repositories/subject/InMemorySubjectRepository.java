@@ -1,5 +1,6 @@
 package rs.raf.demo.repositories.subject;
 
+import rs.raf.demo.entities.Comment;
 import rs.raf.demo.entities.Subject;
 
 import java.util.ArrayList;
@@ -36,4 +37,16 @@ public class InMemorySubjectRepository implements SubjectRepository {
     public void deleteSubject(Integer id) {
         subjects.remove(id.intValue());
     }
+
+    @Override
+    public Comment addComment(Comment comment, Integer subjectId) {
+        Subject subject = findSubject(subjectId);
+        List<Comment> comments = subject.getComments();
+        int commentId = comments.size();
+        comment.setId(commentId);
+        subject.addComment(comment);
+        return comment;
+    }
+
+
 }

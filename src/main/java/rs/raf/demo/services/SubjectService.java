@@ -1,5 +1,6 @@
 package rs.raf.demo.services;
 
+import rs.raf.demo.entities.Comment;
 import rs.raf.demo.entities.Subject;
 import rs.raf.demo.repositories.subject.SubjectRepository;
 
@@ -30,4 +31,6 @@ public class SubjectService {
     public void deleteSubject(Integer id) {
         this.subjectRepository.deleteSubject(id);
     }
+
+    public Comment addComment(Comment comment, Integer subjectId) {return this.subjectRepository.addComment(comment, subjectId);}
 }

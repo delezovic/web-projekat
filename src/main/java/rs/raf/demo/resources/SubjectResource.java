@@ -1,5 +1,6 @@
 package rs.raf.demo.resources;
 
+import rs.raf.demo.entities.Comment;
 import rs.raf.demo.entities.Subject;
 import rs.raf.demo.services.SubjectService;
 
@@ -9,7 +10,7 @@ import javax.ws.rs.*;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
-@Path("/subjects")
+@Path("/posts")
 public class SubjectResource {
 
     @Inject
@@ -25,6 +26,13 @@ public class SubjectResource {
     @Produces(MediaType.APPLICATION_JSON)
     public Subject create(@Valid Subject subject) {
         return this.subjectService.addSubject(subject);
+    }
+
+    @POST
+    @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Comment createComment(@Valid Comment comment, @PathParam("id") Integer subjectId) {
+        return this.subjectService.addComment(comment, subjectId);
     }
 
     @GET
